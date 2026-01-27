@@ -11,10 +11,12 @@ Lets brekdown the flags!
 > -n Email the email associated with your Jasmin account when started/finished. If you want the email to go to a different Email account, type the flag in capital followed by the email, e.g. `-N TimWright@comet.ac.uk`  
 > -z Save the file names in the NLA request to the zipfile `$BATCH_CACHE_DIR/$frame/db_query.list`  
 
-I usually request two to five years' worth of data for one frame at a time (Check if five works). You can see the progress of your request using the LiCS helper script `nla_check_status.sh`, and with the emails you receive when your request starts and finishes. **THE NLA OFTEN BREAKS!!**. You can [check the status]([https://www.ceda.ac.uk/status/](https://www.ceda.ac.uk/status/); however, even if it's working, sometimes several months' worth of Sentinel-1 data does not get saved to the NLA. If you are waiting more than 5 days for a request to start, and the request disappears from `nla_check_status.sh` without your email notifications, this is possibly the case. Alternatively, sometimes there are gaps in the Sentinel-1 data on disk within the last three months. In these cases, we want to use the Autodownloader.  
+I usually request two to five years' worth of data for one frame at a time (Check if five works). You can see the progress of your request using the LiCS helper script `nla_check_status.sh`, and with the emails you receive when your request starts and finishes. **THE NLA OFTEN BREAKS!!**. You can [check the status](https://www.ceda.ac.uk/status/); however, even if it's working, sometimes several months' worth of Sentinel-1 data does not get saved to the NLA. If you are waiting more than 5 days for a request to start, and the request disappears from `nla_check_status.sh` without your email notifications, this is possibly the case. Alternatively, sometimes there are gaps in the Sentinel-1 data on disk within the last three months. In these cases, we want to use the Autodownloader.  
 
-**Autodownloader
+**Autodownloader**
+The autodownloader attempts to download the required Sentinel-1 data from the external stores of the ASF and CDSE. You turn it on with flags `-U` and `-D` when running `framebatch_update_frame.sh` (See below). It is recommended to run `framebatch_update_frame.sh` in TMUX (as opposed to Slurm) when using it to autodownload, so you can log off Jasmin whilst it is running, plus you can see where/if it falls over. Please note that if you are getting authentication issues whilst trying to use the autodownloader, it is probably because you set up .cdse_cred and .asf_credentials files in your home directory as [instructed by the tutorial] (https://gitlab.com/comet_licsar/licsar_documentation/-/wikis/new_user/licsar_settings) rather than using the standard COMET account. You can check if this is the case by typing `ls ~/. -a`. Whilst troubleshooting, you can rename the files to run with the COMET account.  
 
+# Running LiCSAR Framebatch
 
 
 
@@ -25,3 +27,5 @@ To remove all IFGs containing 20250906 from frame _156D\_11226\_131313_ or:
  `remove_from_lics.sh 149A_11230_131313 20251216_20251222`  
 To remove IFG 20251216\_20251222 from frame _149A\_11230\_131313  
 Alternatively, you can save the Epocs and IFG names in `$frame.remove.list` and run [Jess' helper script.](https://github.com/eejap/lics_resources/blob/main/lics_check/remove.sh) 
+
+# Common Errors
