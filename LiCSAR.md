@@ -1,6 +1,27 @@
-**Removing Problematic IFGs and Epochs published on the COMET Portal**
-If you have accidentally published a bad IFG or find an Epoc that is causing multiple bad IFGs on your LiCSBAS run, you can remove with the following command:
-`remove_from_lics.sh 156D_11226_131313 20250906`
-To remove all IFGs containing 20250906 from frame _156D\_11226\_131313_ or:
- `remove_from_lics.sh 149A_11230_131313 20251216_20251222`
-To remove IFG 20251216\_20251222 from frame _149A\_11230\_131313
+# Downloading Radar Images to construct IFGs with
+There are three ways of accessing Sentinel-1 images: the most recent three months should be on disk automatically, and LiCSAR **should** know about them. Older data must be taken from the NLA or the Autodownloader. Both have their strengths and weaknesses as seen below:  
+**NLA**  
+The NLA is a tape archive associated with JASMIN/CDSE from which data can be requested. It is then stored on disk for a certain amount of time (around a month, maybe?) before it has to be re-requested. As part of the LiCSAR codes, an NLA requester has been included, which is shown below. Before requesting, you may want to set your frame as such `frame='149A_11230_131313'`.  
+`LiCSAR_0_getFiles.py -f $frame -s YYYY-mm-dd -e YYYY-mm-dd -r -n -z $BATCH_CACHE_DIR/$frame/db_query.list`  
+Lets brekdown the flags!  
+> -f The frame name, e.g. 149A\_11230\_131313
+> -s The start date of the period being requested in the format YYYY-mm-dd. This is different to most of the rest of LiCS (annoying, I know!) The first epoch possible to request is usually shortly after 2014-10-01  
+> -e The end date of the period being requested in the format YYYY-mm-dd. To make it today's date type `-e $(date +%Y-%m-%d)`  
+> -r make the NLA request  
+> -n Email the email associated with your Jasmin account when started/finished. If you want the email to go to a different Email account, type the flag in capital followed by the email, e.g. `-N TimWright@comet.ac.uk`  
+> -z Save the file names in the NLA request to the zipfile `$BATCH_CACHE_DIR/$frame/db_query.list`  
+
+I usually request two to five years' worth of data for one frame at a time (Check if five works). You can see the progress of your request using the LiCS helper script `nla_check_status.sh`, and with the emails you receive when your request starts and finishes. **THE NLA OFTEN BREAKS!!**. You can [check the status]([https://www.ceda.ac.uk/status/](https://www.ceda.ac.uk/status/); however, even if it's working, sometimes several months' worth of Sentinel-1 data does not get saved to the NLA. If you are waiting more than 5 days for a request to start, and the request disappears from `nla_check_status.sh` without your email notifications, this is possibly the case. Alternatively, sometimes there are gaps in the Sentinel-1 data on disk within the last three months. In these cases, we want to use the Autodownloader.  
+
+**Autodownloader
+
+
+
+
+**Removing Problematic IFGs and Epochs published on the COMET Portal**  
+If you have accidentally published a bad IFG or find an Epoc that is causing multiple bad IFGs on your LiCSBAS run, you can remove it with the following command:  
+`remove_from_lics.sh 156D_11226_131313 20250906`  
+To remove all IFGs containing 20250906 from frame _156D\_11226\_131313_ or:  
+ `remove_from_lics.sh 149A_11230_131313 20251216_20251222`  
+To remove IFG 20251216\_20251222 from frame _149A\_11230\_131313  
+Alternatively, you can save the Epocs and IFG names in `$frame.remove.list` and run [Jess' helper script.](https://github.com/eejap/lics_resources/blob/main/lics_check/remove.sh) 
