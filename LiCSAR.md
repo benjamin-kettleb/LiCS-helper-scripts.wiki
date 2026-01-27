@@ -49,17 +49,18 @@ These contain the logs for the various processes. LOGS contains the .err and .ou
 This is where the results of step 1 (mk_image) are stored, since multiple Sentinel-1 images are "mosaiced" to create LiCS frames. Once Framebatch has fully run, only the primary image (also known as "master") that all others are coregistered to should remain in this folder. If more than 1 remains, we need to re-run some geocoding steps (step 2 - coreg - see below)
 
 ### RSLC
-This is where coregistered radar images are stored. These are where we can "pull" our radar images to create our interferograms, so if you are missing any epochs you expect to see and they don't exist in the SLC folder, your data downloading has not worked, and I'm afraid you are going to have to:  
+This is where coregistered radar images are stored. These are where we can "pull" our radar images from to create our interferograms. If you are missing any epochs you expect to see and they don't exist in the SLC folder, your data downloading has not worked. I'm afraid you are going to have to:  
 1. Check if your NLA request is active with 'nla_check_status.sh'  
 2. Check the .err and .out files in LOGS to find out if the program recognises that there are missing files  
-3. Re-run the Autodownloader in TMUX (or re-request in NLA)  
+3. Re-run `LiCSAR_0_getFiles.py -f $frame -s YYYY-mm-dd -e YYYY-mm-dd` without the `-r` flag (and also without `-n`, `-N` and `-Z`) to check which radar images are currently on disk without re-requesting  
+4. Re-run the Autodownloader in TMUX (or re-request in NLA)  
 
 ### GEOC
-This is where the IFGs that framebatch has successfully created are stored! Congratulations, you have run LiCSAR successfully! If LiCSAR has not created the four nearest neighbour-IFGs you can check the following:  
+This is where the IFGs that framebatch has successfully created are stored! Congratulations, you have run LiCSAR successfully! If LiCSAR has not created the four nearest neighbour-IFGs for every epoch:  
 1. Has LiCSAR not finished running? Type the LiCS command `bjobs` to find if you have any scripts running or queued  
 2. Re-run framebatch step 3 (mk_ifg - see below). It is likely your processes hit a time or memory limit (check in .err and .out files in LOGS)  
 
-Once you have all of your expected IFGs, successfully created, you can check and publish them (see below)  
+Once you have all of your expected IFGs successfully created, you can check and publish them (see below)  
 
 ## Running further framebatch scripts
 
