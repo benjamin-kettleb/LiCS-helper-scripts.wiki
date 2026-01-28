@@ -24,7 +24,7 @@ The LiCSAR Framebatch codes are meant to create interferograms between each epoc
 * backfill - process backwards from the first IFG
 
 Before running, please check that your NLA request has completed (`nla_check_status.sh`) or you are running `framebatch_update_frame.sh` in TMUX with the flags `-D` and `-U` to enable the autodownloader.
-`framebatch_update_frame.sh $frame gapfill 20141001 20260127 -U -D -k`
+`framebatch_update_frame.sh -D -U -k $frame gapfill 20141001 20260127`
 Let's break this down (including the extra flags not displayed here)
 > $frame - your frame name, you possibly set a variable for this earlier 
 > gapfill - the mode we are operating. You can replace it with upfill or backfill in which case you don't need a start and end date  
@@ -36,7 +36,7 @@ Let's break this down (including the extra flags not displayed here)
 > -d only use radar images already on disk
 > -u upfill until today  
 > -A Automatically delete data after storing  
-Please note that if you do not use the `-k` flag, it is important you check your IFGs and remove any bad ones ASAP (see below)
+**PLEASE PUT `-D` FLAG BEFORE `-U` AND BOTH FLAGS BEFORE THE FRAME NAME!!!** Please note that if you do not use the `-k` flag, it is important you check your IFGs and remove any bad ones ASAP (see below)
 ## Understanding the Output Folders
 Now in a few hours or days, your framebatch should have run!!!! (You can check if any parts are still running by typing `bjobs`). Your `$BATCH_CACHE_DIR/$frame` should look something like this:
 ![Framebatch Output](Wiki Figures/Framebatch_output.png)
