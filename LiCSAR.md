@@ -35,7 +35,8 @@ Let's break this down (including the extra flags not displayed here)
 > -k keep in your `$BATCH_CACHE_DIR` rather than immediately publishing to the COMET portal for everyone to use!  
 > -d only use radar images already on disk
 > -u upfill until today  
-> -A Automatically delete data after storing  
+> -A Automatically delete data after storing
+
 **PLEASE PUT `-D` FLAG BEFORE `-U` AND BOTH FLAGS BEFORE THE FRAME NAME!!!** Please note that if you do not use the `-k` flag, it is important you check your IFGs and remove any bad ones ASAP (see below)
 ## Understanding the Output Folders
 Now in a few hours or days, your framebatch should have run!!!! (You can check if any parts are still running by typing `bjobs`). Your `$BATCH_CACHE_DIR/$frame` should look something like this:
