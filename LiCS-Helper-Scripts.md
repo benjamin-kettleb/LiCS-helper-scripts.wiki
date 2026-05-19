@@ -16,6 +16,9 @@ You can also use this to check which ifgs are good or bad
 
 # Preparing for LiCSBAS run 
 
+### create_list_from_threshold.sh
+This script appends ifgs above or below a threshold to a textfile
+
 ### get_std_IFGs.sh
 This script produces a list of IFGs that would be created by LiCSAR from existing epochs
 
